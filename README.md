@@ -31,8 +31,7 @@ Drop-in widget that automates periodic data updates:
 <div id="data-portal"></div>
 ```
 
-Users get automated reminders → update their own data → database stays fresh. <br>
-(yet to decide the name..hehe)
+Users get automated reminders → update their own data → database stays fresh.
 
 ## Use Cases
 
