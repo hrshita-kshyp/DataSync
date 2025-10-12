@@ -1,104 +1,153 @@
-# Alumni Database Update Automation
+# 🚀 DataSync - Embeddable Data Maintenance SaaS
 
-A simple project to automate the process of keeping an alumni database up-to-date by sending email reminders to alumni whose records are outdated. Built using **Next.js**, **Supabase**, and **SendGrid**.
+> **Building in Public** | Follow the journey on [Twitter/X](https://x.com/hrshita_kshyp)
 
----
+## What is this?
 
-## Features
+An embeddable widget that automatically keeps user databases fresh for ANY business.
 
-- Tracks alumni data and last update timestamps.
-- Sends automated email reminders when data is outdated.
-- Easy to deploy and extend.
-- Minimal configuration required.
+Started as an alumni portal. Pivoting to solve data maintenance for everyone.
 
----
+## The Problem
+
+Every business faces stale data:
+- 40% of database records outdated within 6 months
+- Manual "please update your info" emails = ignored
+- Hours wasted on data verification
+- Lost opportunities from bad contact info
+
+## The Solution
+
+Drop-in widget that automates periodic data updates:
+
+```html
+<script src="https://mysaas.com/sdk.js"></script>
+<script>
+  DataSync.init({
+    apiKey: 'your_api_key',
+    containerId: 'data-portal'
+  });
+</script>
+<div id="data-portal"></div>
+```
+
+Users get automated reminders → update their own data → database stays fresh. <br>
+(yet to decide the name..hehe)
+
+## Use Cases
+
+- 🎓 **Alumni Networks** - Keep graduate contact info current
+- 🏥 **Healthcare** - Annual patient record verification
+- 💼 **SaaS** - Customer profile maintenance
+- 🏢 **HR** - Employee directory updates
+- 🤝 **Associations** - Member database freshness
+- 🎯 **Communities** - User profile accuracy
+
+## Current Status
+
+**Phase:** MVP → Multi-tenant SaaS Transformation
+
+### ✅ What Works Today
+- Basic authentication (Supabase Auth)
+- Data update forms
+- Email reminders (basic)
+- Single organization setup
+
+### 🚧 Building Now (Week 1-2)
+- [ ] Multi-tenant database architecture
+- [ ] Organization management
+- [ ] API key generation
+- [ ] Row Level Security (RLS) policies
+
+### 📋 Coming Next (Week 3-8)
+- [ ] Embeddable SDK
+- [ ] Custom field configuration
+- [ ] White-label branding
+- [ ] Email automation engine
+- [ ] Analytics dashboard
+- [ ] API access
+- [ ] Admin dashboard
 
 ## Tech Stack
 
-- **Frontend/Backend:** [Next.js](https://nextjs.org/)  
-- **Database:** [Supabase](https://supabase.com/) (PostgreSQL)  
-- **Email Service:** [SendGrid](https://sendgrid.com/)  
-- **Hosting:** Vercel / any Node.js hosting
+- **Framework:** Next.js 14 (App Router)
+- **Database:** Supabase (Postgres + Auth)
+- **Styling:** Tailwind CSS
+- **Deployment:** Vercel
+- **Email:** (TBD - SendGrid/Resend)
 
----
+## Building in Public
 
-## Setup & Installation
+Follow daily progress:
+- [Twitter/X Updates](https://x.com/hrshita_kshyp)
+- [Project Roadmap](#roadmap)
+- [Changelog](#changelog)
 
-1. **Clone the repository**
+## Roadmap
+
+### October 2025
+- Week 1-2: Multi-tenant infrastructure
+- Week 3-4: Embeddable SDK + custom fields
+
+### November 2025
+- Week 5-6: White-labeling + email automation
+- Week 7: Beta testing (10 customers)
+
+### December 2025
+- Week 8: Public launch 🚀
+
+## Changelog
+
+### Oct 12, 2025
+- 🎉 Started building in public
+- 📝 Pivoting from single-tenant to multi-tenant SaaS
+- 🏗️ Planning multi-tenant database architecture
+
+### [Previous Work]
+- Built MVP alumni portal
+- Implemented basic auth & data forms
+- Set up Supabase backend
+
+## Development
 
 ```bash
-git clone <your-repo-url>
-cd alumni-database-update
-```
-2. Install dependencies
-   ```bash
-    npm run dev
-   ```
-3. Set up environment variables
-   Create a .env.local file at the root:
-   
-NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
-SENDGRID_API_KEY=<your-sendgrid-api-key>
-FROM_EMAIL=<your-email>
+# Install dependencies
+npm install
 
-Supabase database setup
-
-
-
-Create a table alumni with columns:
-
-Column Name	Type	Description
-
-id	uuid	Primary key
-name	text	Alumni name
-email	text	Alumni email
-last_updated	timestamp	Last time the record updated
-reminder_sent	boolean	Whether reminder was sent
-
-
-5. Running the project locally
-
-
-
+# Run development server
 npm run dev
 
-Your app should now be running on http://localhost:3000.
+# Open http://localhost:3000
+```
 
+## Environment Variables
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+## Contributing
+
+Currently in active development. Not accepting contributions yet, but feedback is welcome!
+
+Open an issue or DM on [Twitter](https://x.com/hrshita_kshyp)
+
+## License
+
+MIT (TBD)
 
 ---
 
-How it works
+## Follow the Journey
 
-1. The system checks the last_updated column for each alumni record.
+Building this in public! Daily updates on:
+- Twitter/X: [@hrshita_kshyp](https://x.com/hrshita_kshyp)
+- Progress: Check commit history
+- Questions? Open an issue!
 
-
-2. If the record hasn’t been updated for more than 6 months (configurable), it triggers an email reminder via SendGrid.
-
-
-3. After sending the reminder, reminder_sent is updated to avoid duplicate emails.
-
-
-4. The process can be automated using Vercel cron jobs or Supabase Edge Functions.
-
-
-
+**Last Updated:** October 12, 2025
 
 ---
 
-Deployment
-
-Vercel: Connect your GitHub repo and deploy. Make sure your .env variables are set in the Vercel dashboard.
-
-Supabase Edge Functions (optional): Can be used to schedule the email sending task instead of running it manually.
-
-Future Improvements
-
-Add a front-end dashboard to view alumni and their update status.
-
-SMS notifications using Twilio.
-
-Support for dynamic email templates per alumni category.
-
-More robust scheduling with retries for failed emails.
-
+*From a single alumni portal to a universal data maintenance SaaS. Let's build something useful.* 🚀
